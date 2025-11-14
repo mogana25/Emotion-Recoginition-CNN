@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion Data</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Fullscreen background */
+        .bg-container {
+            background-image: url("{{ url_for('static', filename='back.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        .overlay-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+
+        h1 {
+            color: black;
+            text-transform: capitalize;
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .prediction-card {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container container-fluid">
+
+        <h1>Emotion Prediction By Using CNN Algorithm</h1>
+
+        <!-- Upload Form -->
+        <form action="/predict" method="POST" enctype="multipart/form-data" class="d-flex flex-column align-items-center gap-3">
+            <input class="form-control form-control-lg w-50" type="file" name="image" accept="image/*" required>
+            <button type="submit" class="btn btn-primary btn-lg w-25">Predict</button>
+        </form>
+
+        <!-- Prediction Overlay -->
+        {% if prediction %}
+        <div class="prediction-card mt-4 text-center">
+            <h3 class="text-danger">Prediction: {{ prediction }}</h3>
+            <h4 class="text-secondary">Confidence: {{ confidence }}</h4>
+            <img src="{{ image_path }}" alt="Uploaded Image" class="overlay-img">
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
